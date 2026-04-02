@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "IPL Ad Muter",
+  "version": "1.0",
+  "description": "Automatically mutes your browser tab when an IPL advertisement plays.",
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["scanner.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
