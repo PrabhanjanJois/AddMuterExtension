@@ -3,19 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <title>IPL Ad Muter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="popup.css">
 </head>
 <body>
     <div class="container">
-        <h2>IPL Ad Muter</h2>
-        <p class="statustext" id="statusText">Status: <strong>ON</strong></p>
+        <div class="header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.63604 5.63604L7.05025 7.05025M16.9497 16.9497L18.364 18.364M5.63604 18.364L7.05025 16.9497M16.9497 7.05025L18.364 5.63604M12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8Z" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2>IPL Ad Muter</h2>
+        </div>
         
-        <label class="switch">
-            <input type="checkbox" id="toggleButton" checked>
-            <span class="slider round"></span>
-        </label>
+        <div class="status-card">
+            <div class="status-info">
+                <p class="status-label">Smart Muting</p>
+                <p class="statustext" id="statusText">Active</p>
+            </div>
+            
+            <label class="switch">
+                <input type="checkbox" id="toggleButton" checked>
+                <span class="slider round"></span>
+            </label>
+        </div>
         
-        <p class="description">Automatically mutes the browser tab during advertisements on IPL live streams.</p>
+        <p class="description">Automatically detects and mutes ads during IPL live streams using advanced AI.</p>
+        
+        <div class="footer">
+            <span class="pulse-dot" id="pulseDot"></span> <span id="statusFooterText">Listening for ads...</span>
+        </div>
     </div>
     <script src="popup.js"></script>
 </body>

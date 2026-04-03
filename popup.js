@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const toggleButton = document.getElementById('toggleButton');
     const statusText = document.getElementById('statusText');
+    const pulseDot = document.getElementById('pulseDot');
+    const statusFooterText = document.getElementById('statusFooterText');
 
     // Load initial state
     chrome.storage.sync.get(['enabled'], (result) => {
@@ -17,6 +19,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function updateStatusText(isEnabled) {
-        statusText.innerHTML = `Status: <strong style="color: ${isEnabled ? '#0ca678' : '#e03131'}">${isEnabled ? 'ON' : 'OFF'}</strong>`;
+        statusText.textContent = isEnabled ? 'Active' : 'Inactive';
+        statusText.style.color = isEnabled ? 'var(--success)' : '#EF4444'; 
+        
+        if (isEnabled) {
+            pulseDot.style.animation = 'pulse 2s infinite';
+            pulseDot.style.backgroundColor = 'var(--success)';
+            statusFooterText.textContent = 'Listening for ads...';
+        } else {
+            pulseDot.style.animation = 'none';
+            pulseDot.style.backgroundColor = 'var(--text-muted)';
+            statusFooterText.textContent = 'Muter is paused';
+        }
     }
 });
